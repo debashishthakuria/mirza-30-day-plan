@@ -231,7 +231,7 @@ function open(p){
     </div>
     <h3 id="sheetTitle">${p.s}</h3>
     <dl>
-      <div><dt>When</dt><dd>${DOW[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]} 2027, ${p.t} IST</dd></div>
+      <div><dt>When</dt><dd>${DOW[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}, ${p.t} IST</dd></div>
       <div><dt>Format</dt><dd>${p.f}</dd></div>
       <div><dt>What goes on it</dt><dd><ol>${p.sl.map(x=>`<li>${x}</li>`).join("")}</ol></dd></div>
       <div><dt>Copy budget</dt><dd><span class="budget">${p.w}</span></dd></div>
