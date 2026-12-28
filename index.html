@@ -3,6 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#073653">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MMH 2027">
 <title>2027 Content Calendar - Mirza Multispeciality Hospital</title>
 <style>
 :root{
@@ -26,6 +32,10 @@ h1 em{font-style:normal;color:var(--gold)}
 .stat{background:#0d4266;border:1px solid #1b5478;border-radius:10px;padding:8px 11px;min-width:96px}
 .stat b{display:block;font-size:18px;line-height:1.1}
 .stat span{display:block;font-size:10.5px;color:#9fc3d3;letter-spacing:.04em;text-transform:uppercase;margin-top:3px}
+.install{margin-top:14px;display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:#fff;border:0;border-radius:10px;padding:11px 15px;font:inherit;font-weight:800;font-size:13.5px;cursor:pointer}
+.install[hidden]{display:none}
+.install:active{transform:scale(.98)}
+.installhint{margin:8px 0 0;font-size:12px;color:#9fc3d3}
 .legend{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0 0 6px}
 .legend li{display:flex;align-items:center;gap:6px;font-size:12px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 10px 5px 8px;color:#2c3e49}
 .dot{width:10px;height:10px;border-radius:3px;flex:0 0 auto}
@@ -111,6 +121,8 @@ footer b{color:#43555f}
       <div class="stat"><b>59</b><span>days</span></div>
       <div class="stat"><b>6</b><span>weeks</span></div>
     </div>
+    <button class="install" id="installBtn" type="button" hidden>Install this planner</button>
+    <p class="installhint" id="installHint" hidden>Add it to your home screen from the browser menu.</p>
   </div>
 </header>
 <div class="wrap">
@@ -314,6 +326,30 @@ document.querySelectorAll(".chip").forEach(el => {
 document.querySelectorAll(".dotline").forEach(el => {
   el.addEventListener("click", () => open(el.dataset.d));
 });
+
+// installable web app
+let deferred = null;
+const ib = document.getElementById("installBtn");
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  deferred = e;
+  document.documentElement.dataset.installable = "1";
+  ib.hidden = false;
+});
+window.addEventListener("appinstalled", () => {
+  document.documentElement.dataset.installed = "1";
+  ib.hidden = true;
+});
+ib.addEventListener("click", async () => {
+  if(!deferred) return;
+  deferred.prompt();
+  try { await deferred.userChoice; } catch(e) {}
+  deferred = null; ib.hidden = true;
+});
+if(window.matchMedia("(display-mode: standalone)").matches) document.documentElement.dataset.standalone = "1";
+if("serviceWorker" in navigator){
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+}
 </script>
 </body>
 </html>
