@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>30-Day Content Calendar - @mirza.multispeciality.hospital</title>
+<style>
+:root{
+  --ink:#12232e; --muted:#5d707c; --line:#dbe3e8; --bg:#f4f7f9;
+  --car:#0f8b8d; --lst:#0b2a5b; --myth:#b26b12; --warn:#b3392f; --photo:#4a6572; --greet:#6b4fa0;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.4}
+.wrap{max-width:960px;margin:0 auto;padding:18px 14px 40px}
+.kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--car);font-weight:700}
+h1{font-size:22px;line-height:1.2;margin:6px 0 4px;font-weight:800;letter-spacing:-.01em}
+.sub{margin:0 0 14px;color:var(--muted);font-size:13.5px}
+.legend{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0 0 16px}
+.legend li{display:flex;align-items:center;gap:6px;font-size:12px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 10px 5px 8px;color:#2c3e49}
+.dot{width:10px;height:10px;border-radius:3px;flex:0 0 auto}
+.d-car{background:var(--car)}.d-lst{background:var(--lst)}.d-myth{background:var(--myth)}
+.d-warn{background:var(--warn)}.d-photo{background:var(--photo)}.d-greet{background:var(--greet)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 10px;margin:0 0 16px}
+.dow{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:6px}
+.dow span{text-align:center;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cell{min-height:54px;border-radius:9px;border:1px solid #eef3f6;background:#fbfdfe;padding:4px 3px 3px;display:flex;flex-direction:column;align-items:stretch;gap:2px;text-align:left;font:inherit;color:inherit;cursor:default}
+.cell .num{font-size:11px;color:#8a9aa5;font-weight:700;line-height:1}
+.cell.has{background:#fff;border-color:#d7e2e8;cursor:pointer}
+.cell.has:active{transform:scale(.97)}
+.cell.today{outline:2px solid #0f8b8d;outline-offset:-2px}
+.chip{display:block;border-radius:6px;color:#fff;font-size:10px;font-weight:800;line-height:1.15;padding:3px 3px;text-align:center;letter-spacing:.01em}
+.chip small{display:block;font-weight:600;font-size:8.5px;opacity:.9;letter-spacing:.02em}
+.h{font-size:14px;margin:22px 0 10px;font-weight:800}
+.rows{display:grid;gap:8px}
+.row{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;color:inherit;text-align:left;width:100%;cursor:pointer}
+.row:active{background:#f7fafb}
+.row .when{flex:0 0 64px}
+.row .when b{display:block;font-size:13.5px;font-weight:800}
+.row .when span{display:block;font-size:11.5px;color:var(--muted)}
+.row .tag{flex:0 0 auto;font-size:10.5px;font-weight:800;color:#fff;border-radius:6px;padding:4px 7px;letter-spacing:.02em}
+.row .what{flex:1;font-size:13.5px;line-height:1.3}
+.row .chev{flex:0 0 auto;color:#a8b6bf;font-size:16px}
+.brief{display:none}
+footer{margin-top:22px;font-size:11.5px;color:var(--muted);line-height:1.5;border-top:1px solid var(--line);padding-top:12px}
+footer b{color:#43555f}
+/* sheet */
+.scrim{position:fixed;inset:0;background:#0b1a2299;opacity:0;pointer-events:none;transition:opacity .18s;z-index:40}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:50;opacity:0;pointer-events:none;background:#fff;border-radius:18px 18px 0 0;padding:16px 18px 22px;transform:translateY(102%);transition:transform .22s ease;max-height:86vh;overflow:auto;box-shadow:0 -8px 30px #0b1a2233}
+.sheet.on{transform:translateY(0);opacity:1;pointer-events:auto}
+.sheet .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.sheet .t{font-size:11px;font-weight:800;color:#fff;border-radius:6px;padding:4px 8px;letter-spacing:.03em}
+.sheet .close{border:1px solid var(--line);background:#f6f9fa;border-radius:999px;width:34px;height:34px;font-size:16px;line-height:1;color:#4a5b66;cursor:pointer}
+.sheet h3{margin:2px 0 10px;font-size:19px;line-height:1.25;font-weight:800}
+.sheet dl{margin:0;display:grid;gap:9px}
+.sheet dt{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.sheet dd{margin:2px 0 0;font-size:14px}
+.sheet ol{margin:4px 0 0;padding-left:18px}
+.sheet ol li{margin-bottom:5px;font-size:14px}
+.sheet .budget{display:inline-block;background:#eef6f8;border:1px solid #d6e6ea;border-radius:8px;padding:3px 8px;font-size:13px;font-weight:700;color:#0b4f52}
+@media (min-width:760px){
+  body{font-size:16px}
+  .wrap{padding:26px 20px 50px}
+  h1{font-size:28px}
+  .cell{min-height:74px}
+  .chip{font-size:11px}
+  .chip small{font-size:9.5px}
+  .sheet{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-140%);width:560px;border-radius:16px;max-height:80vh}
+  .sheet.on{transform:translate(-50%,-50%)}
+  .two{display:grid;grid-template-columns:1fr;gap:0}
+}
+@media print{
+  @page{size:A4 portrait;margin:9mm}
+  body{background:#fff;font-size:7.6pt}
+  .wrap{max-width:none;padding:0}
+  h1{font-size:14pt;margin:2mm 0 1mm}
+  .kicker{font-size:6.4pt}
+  .sub{font-size:7pt;margin-bottom:3mm}
+  .legend{gap:3mm;margin-bottom:3mm}
+  .legend li{font-size:6.4pt;padding:1mm 2mm}
+  .card{padding:2mm;margin-bottom:3mm;border-radius:0}
+  .cell{min-height:11mm;border-radius:2mm;padding:1mm}
+  .cell .num{font-size:6.2pt}
+  .chip{font-size:6pt;padding:1mm}
+  .chip small{font-size:5.2pt}
+  .h{font-size:9pt;margin:3mm 0 2mm}
+  .rows{grid-template-columns:1fr 1fr;gap:2mm}
+  .row{display:block;border:none;border-top:1px solid #ccc;border-radius:0;padding:1.5mm 0;page-break-inside:avoid}
+  .row .when{display:inline;flex:none}
+  .row .when b,.row .when span{display:inline;font-size:7pt}
+  .row .when span:before{content:" · "}
+  .row .tag{display:inline-block;font-size:6pt;padding:.6mm 1.2mm;margin-left:1mm}
+  .row .what{font-size:7.2pt;margin-top:.8mm}
+  .row .chev{display:none}
+  .brief{display:block;font-size:6.4pt;color:#333;margin-top:1mm;line-height:1.35}
+  .brief b{color:#000}
+  .scrim,.sheet{display:none!important}
+  footer{font-size:6.4pt;margin-top:2mm;padding-top:1.5mm}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">30-day content calendar · graphics only</div>
+  <h1>@mirza.multispeciality.hospital</h1>
+  <p class="sub">22 December 2026 to 20 January 2027 · 11 posts, 2 or 3 a week · tap any coloured day for the brief</p>
+  <ul class="legend" id="legend"></ul>
+
+  <div class="card">
+    <div class="dow"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <h2 class="h">The 11 posts</h2>
+  <div class="rows" id="rows"></div>
+
+  <footer>
+    <b>Before anything goes up:</b> no patients, no doctor portraits, no promises, no “best in…”, no discounts, no AI artwork unless labelled. NMC 6.1, 6.2, 7.2, 8.1(iii), 8.1(v), 8.1(ix), 8.3(ii), 9.2.
+  </footer>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"></div>
+
+<script>
+const TYPES={
+  carousel:{name:"Carousel",cls:"car",dot:"d-car",col:"var(--car)"},
+  listing:{name:"Listing",cls:"lst",dot:"d-lst",col:"var(--lst)"},
+  myth:{name:"Myth vs fact",cls:"myth",dot:"d-myth",col:"var(--myth)"},
+  warning:{name:"Warning signs",cls:"warn",dot:"d-warn",col:"var(--warn)"},
+  photo:{name:"Photo + type",cls:"photo",dot:"d-photo",col:"var(--photo)"},
+  greeting:{name:"Greeting",cls:"greet",dot:"d-greet",col:"var(--greet)"}
+};
+const POSTS=[
+ {d:"2026-12-22",t:"1:30 pm",k:"carousel",s:"PSA: the blood test men over 50 skip",
+  f:"5-slide carousel, 1080×1350",
+  sl:["“Most men over fifty in Assam have never asked for this test.” Hook only, biggest type on the card.",
+      "What PSA is, three lines.",
+      "Who should ask: over 50, family history, urinary symptoms.",
+      "What a high number does and does not mean.",
+      "What the test involves, OPD hours, phone number in a filled bar."],
+  w:"120 words, 25 a slide",cta:"Urology OPD Monday to Saturday. Number in the bio."},
+ {d:"2026-12-25",t:"11:00 am",k:"greeting",s:"Christmas",
+  f:"Single card, one colour field",
+  sl:["Logo small at the foot. One Assamese line, one English line.","Nothing else: no service message inside the greeting."],
+  w:"14 words",cta:"OPD closed today. Emergency open all day."},
+ {d:"2026-12-28",t:"1:00 pm",k:"listing",s:"This week at Mirza",
+  f:"Single card, text only",
+  sl:["Title at the top.","Three or four rows: department, doctor's name with recognised qualifications, day and hours.","Footer strip: phone, address, emergency. No photo, no portrait, no “specialist day” badge."],
+  w:"55 words",cta:"Call 8011260929 to book."},
+ {d:"2026-12-31",t:"1:30 pm",k:"carousel",s:"Diabetes: three numbers worth knowing",
+  f:"5-slide carousel, 1080×1350",
+  sl:["“Three numbers on a blood report decide most diabetes treatment.”","Fasting glucose.","HbA1c.","Post-meal, and what changes the plan.","What to bring to the OPD, hours, number."],
+  w:"130 words, 26 a slide",cta:"Physician OPD daily, 9 am to 5 pm."},
+ {d:"2027-01-02",t:"11:00 am",k:"myth",s:"“Diabetes is caused by eating sugar”",
+  f:"Single card, two columns",
+  sl:["Left column, headed MYTH: the claim in grey, struck through.","Right column, headed FACT: the correction in three lines, plain words.","Footer strip with the phone number."],
+  w:"45 words",cta:"Ask us a question in the comments."},
+ {d:"2027-01-05",t:"1:00 pm",k:"listing",s:"This week at Mirza",
+  f:"Single card, text only, same template as 28 Dec",
+  sl:["Title, three or four rows, footer strip.","Nothing new on the card: the repetition is the point."],
+  w:"55 words",cta:"Call 8011260929 to book."},
+ {d:"2027-01-08",t:"1:00 pm",k:"warning",s:"Chest pain: when it is an emergency",
+  f:"Single card, list",
+  sl:["Title naming the condition.","Five bullets, each under eight words: pain spreading to arm or jaw, sweating with the pain, breathlessness, pain at rest over fifteen minutes, a known heart condition.","One filled bar at the foot: come in, do not drive yourself."],
+  w:"40 words",cta:"Emergency 24 hours. 8011260929. Road Safety Month in the caption."},
+ {d:"2027-01-10",t:"11:00 am",k:"photo",s:"The ambulance bay at night",
+  f:"Single card, full-bleed photograph",
+  sl:["A phone photograph of the lit bay, taken after dark.","Dark scrim across the lower third, one line of type on it.","Phone number at the foot. No filter, no wash over the whole image."],
+  w:"12 words of type",cta:"Emergency 24 hours. NH-27, Bongora, near IIITG."},
+ {d:"2027-01-12",t:"1:30 pm",k:"carousel",s:"Iron: the test young women are rarely offered",
+  f:"5-slide carousel, National Youth Day",
+  sl:["“Tiredness in your twenties is usually called stress. Sometimes it is a number on a blood report.”","What iron deficiency looks like.","Who is at risk.","The two tests: haemoglobin and ferritin.","What treatment involves, OPD hours."],
+  w:"130 words, 26 a slide",cta:"Physician OPD daily. Bring any old reports."},
+ {d:"2027-01-15",t:"11:00 am",k:"greeting",s:"মাঘ বিহুৰ শুভেচ্ছা",
+  f:"Single card, one colour field",
+  sl:["The Assamese greeting set large.","One English line under it.","Logo small at the foot. No service message inside the greeting."],
+  w:"12 words",cta:"OPD closed today. Emergency open."},
+ {d:"2027-01-19",t:"1:30 pm",k:"carousel",s:"What 30 days changed, and what we try next",
+  f:"5-slide carousel",
+  sl:["“Thirty days ago this account posted once a week and never asked a question.”","The numbers: posts, reach, saves, comments.","The two cards that did best, shown small.","The one that did not work.","What changes in February, and the question box."],
+  w:"110 words, 22 a slide",cta:"Question box in stories. Tell us what to explain next."}
+];
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const byDate={}; POSTS.forEach(p=>byDate[p.d]=p);
+
+// legend
+document.getElementById("legend").innerHTML=Object.keys(TYPES).map(k=>
+ `<li><span class="dot ${TYPES[k].dot}"></span>${TYPES[k].name}</li>`).join("");
+
+// grid: 22 Dec 2026 .. 20 Jan 2027
+const start=new Date(2026,11,22), end=new Date(2027,0,20);
+const grid=document.getElementById("grid");
+const pad=(start.getDay()+6)%7; // Monday-first
+for(let i=0;i<pad;i++){const b=document.createElement("div");b.className="cell";grid.appendChild(b);}
+for(let d=new Date(start); d<=end; d.setDate(d.getDate()+1)){
+  const k=key(d), p=byDate[k];
+  const el=document.createElement(p?"button":"div");
+  el.className="cell"+(p?" has":"");
+  el.innerHTML=`<span class="num">${d.getDate()}</span>`+
+    (p?`<span class="chip" style="background:${TYPES[p.k].col}">${p.t.replace(":00","").replace(" ","")}<small>${TYPES[p.k].name.split(" ")[0]}</small></span>`:"");
+  if(p){el.type="button";el.setAttribute("aria-label",`${DOW[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}, ${p.t}, ${TYPES[p.k].name}: ${p.s}`);el.addEventListener("click",()=>open(p));}
+  grid.appendChild(el);
+}
+
+// rows
+const rows=document.getElementById("rows");
+POSTS.forEach(p=>{
+  const d=new Date(p.d+"T12:00:00");
+  const b=document.createElement("button");
+  b.type="button"; b.className="row";
+  b.innerHTML=`<span class="when"><b>${d.getDate()} ${MON[d.getMonth()]}</b><span>${DOW[d.getDay()]} · ${p.t}</span></span>
+    <span class="tag" style="background:${TYPES[p.k].col}">${TYPES[p.k].name}</span>
+    <span class="what">${p.s}</span><span class="chev">›</span>
+    <span class="brief"><b>${p.f}.</b> ${p.sl.join(" ")} <b>Copy:</b> ${p.w}. <b>CTA:</b> ${p.cta}</span>`;
+  b.addEventListener("click",()=>open(p));
+  rows.appendChild(b);
+});
+
+// sheet
+const sheet=document.getElementById("sheet"), scrim=document.getElementById("scrim");
+function open(p){
+  const d=new Date(p.d+"T12:00:00");
+  sheet.innerHTML=`<div class="top">
+      <span class="t" style="background:${TYPES[p.k].col}">${TYPES[p.k].name}</span>
+      <button class="close" aria-label="Close" onclick="closeSheet()">✕</button>
+    </div>
+    <h3 id="sheetTitle">${p.s}</h3>
+    <dl>
+      <div><dt>When</dt><dd>${DOW[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}, ${p.t} IST</dd></div>
+      <div><dt>Format</dt><dd>${p.f}</dd></div>
+      <div><dt>What goes on it</dt><dd><ol>${p.sl.map(x=>`<li>${x}</li>`).join("")}</ol></dd></div>
+      <div><dt>Copy budget</dt><dd><span class="budget">${p.w}</span></dd></div>
+      <div><dt>Call to action</dt><dd>${p.cta}</dd></div>
+    </dl>`;
+  sheet.classList.add("on"); scrim.classList.add("on");
+}
+function closeSheet(){sheet.classList.remove("on");scrim.classList.remove("on");}
+window.closeSheet=closeSheet;
+scrim.addEventListener("click",closeSheet);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet();});
+</script>
+</body>
+</html>
